@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Сервис закупок</h3>
+<p>Просроченных поставок: <b>{{ overdue }}</b></p>
+{% if overdue_orders %}<ul>{% for o in overdue_orders %}<li>Заказ #{{o.id}} ожидаемая дата {{o.expected_date}}</li>{% endfor %}</ul>{% endif %}
+<div class="d-flex gap-2">
+  <form method="post" action="/demo/load"><button class="btn btn-success">Добавить демо-данные</button></form>
+  <form method="post" action="/demo/clear" onsubmit="return confirm('Удалить все данные?');"><button class="btn btn-danger">Удалить демо-данные</button></form>
+</div>
+{% endblock %}
