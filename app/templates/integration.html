@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<h4>Интеграция с учетными системами</h4>
+<form method="post" class="row g-2">
+<select name="direction" class="form-select"><option>in</option><option>out</option></select>
+<input name="system_name" placeholder="Система (1C, ERP...)" class="form-control" required>
+<input name="result" placeholder="Результат" class="form-control" value="ok" required>
+<textarea name="payload" class="form-control" placeholder="payload"></textarea>
+<button class="btn btn-primary">Записать лог</button>
+</form>
+<ul class="mt-3">{% for l in logs %}<li>{{l.created_at}} {{l.system_name}} {{l.direction}} {{l.result}}</li>{% endfor %}</ul>
+{% endblock %}
