@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<h4>Заявки</h4>
+<form method="post" class="row g-2">
+<input name="department" placeholder="Подразделение" class="form-control" required>
+<select name="item_id" class="form-select">{% for i in items %}<option value="{{i.id}}">{{i.name}}</option>{% endfor %}</select>
+<input name="qty" type="number" step="0.01" placeholder="Кол-во" class="form-control" required>
+<input name="needed_by" type="date" class="form-control"><button class="btn btn-primary">Создать</button></form>
+<ul>{% for r in requests %}<li>#{{r.id}} {{r.department}} qty={{r.qty}} status={{r.status}}</li>{% endfor %}</ul>
+{% endblock %}
