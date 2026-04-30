@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<h4>Аналитика закупок</h4>
+<table class="table"><tr><th>Поставщик</th><th>Кол-во заказов</th><th>Сумма</th></tr>{% for row in by_supplier %}<tr><td>{{row[0]}}</td><td>{{row[1]}}</td><td>{{'%.2f'|format(row[2] or 0)}}</td></tr>{% endfor %}</table>
+<a class="btn btn-secondary" href="/catalog/export">Экспорт отчета (CSV каталога)</a>
+{% endblock %}
