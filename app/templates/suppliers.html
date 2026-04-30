@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block content %}
+<h4>Поставщики</h4>
+<form method="post" class="row g-2">
+<input name="name" placeholder="Название" class="form-control" required>
+<input name="email" placeholder="Email" class="form-control">
+<input name="phone" placeholder="Телефон" class="form-control">
+<input name="reliability_score" type="number" step="0.1" placeholder="Надежность" class="form-control">
+<button class="btn btn-primary">Добавить</button>
+</form>
+<ul>{% for s in suppliers %}<li>{{ s.name }} ({{ s.email }})</li>{% endfor %}</ul>
+<hr>
+<h5>Добавить договор</h5>
+<form action="/contracts" method="post" class="row g-2">
+<select name="supplier_id" class="form-select">{% for s in suppliers %}<option value="{{s.id}}">{{s.name}}</option>{% endfor %}</select>
+<input name="number" placeholder="Номер" class="form-control" required>
+<input name="start_date" type="date" class="form-control">
+<input name="end_date" type="date" class="form-control">
+<button class="btn btn-secondary">Сохранить договор</button>
+</form>
+{% endblock %}

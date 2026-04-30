@@ -1,0 +1,26 @@
+{% extends 'base.html' %}{% block content %}
+<h4>Аналитика закупок</h4>
+<p>KPI: заказов={{kpi.total_orders}}, просрочено={{kpi.overdue_orders}}, On-time={{kpi.on_time_rate}}%</p>
+<table class="table"><tr><th>Поставщик</th><th>Кол-во заказов</th><th>Сумма</th><th>Надежность</th></tr>{% for row in by_supplier %}<tr><td>{{row[0]}}</td><td>{{row[1]}}</td><td>{{'%.2f'|format(row[2] or 0)}}</td><td>{{'%.2f'|format(row[3] or 0)}}</td></tr>{% endfor %}</table>
+<a class="btn btn-secondary" href="/analytics/export">Экспорт отчета аналитики CSV</a>
+
+<div class="row mt-4">
+  <div class="col-md-6"><canvas id="spendChart"></canvas></div>
+  <div class="col-md-6"><canvas id="priceChart"></canvas></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const spendCtx = document.getElementById('spendChart');
+new Chart(spendCtx, {type: 'bar', data: {labels: {{ bar_labels|safe }}, datasets: [{label: 'Объем закупок', data: {{ bar_values|safe }}}]}});
+
+const priceCtx = document.getElementById('priceChart');
+new Chart(priceCtx, {
+  type: 'line',
+  data: {
+    labels: {{ price_labels|safe }},
+    datasets: {{ price_datasets|safe }}
+  }
+});
+</script>
+{% endblock %}
